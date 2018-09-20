@@ -107,11 +107,162 @@ $ sim_vehicle.py -f gazebo-iris -D --console --map
 ```
 地図とコンソールのロードが表示され、Gazeboが接続するのを待つ必要があります。
 ### Running Gazebo
+今のところ、GazeboのIRISモデルをドローンとして使用しています.Gazebo 9に移行すると、フロントカメラを備えた無人機でアップデートされます。
+```
+$ gazebo - verbose /usr/share/gazebo-8/worlds/iris_arducopter_demo.world
+```
+初めてGazeboを起動すると、コンピュータに応じて初期化するのに時間がかかり、辛抱強く、次回から即座に実行されます。 それが完全にロードされると、無人機がSITLコンソールのSITLに接続されており、無人機がSITLのマップのホームポジションに表示されるはずです。
 ### Running ArduPilot controller
+ROSを使用して無人機を制御できるようにするには、MavlinkプロトコルとROSインタフェースの間のブリッジであるMavrosパッケージを使用する必要があります。 mavrosノードを実行し、自動的にシミュレータに接続する起動ファイルを用意しました。
+```
+$ roslaunch px4_controller ap_sim_mavros.launch
+```
+シミュレータポートを変更したり、別のコンピュータ（たとえばJetson）でシミュレータを実行したり、シミュレータの代わりにハードウェアを使用したりする場合は、適切なfcu_urlパラメータを起動ファイルに渡します。
+
+この起動ファイルは、Redtailコントローラにも必要なROSジョイノードを起動します。コンテナを起動する前にジョイスティックをコンピュータに接続してください。そうしないと、コンテナに表示されず、コンテナを再起動する必要があります。 / dev / input / folderをチェックしてジョイスティックが表示されているかどうかを確認するには、Xが接続されているジョイスティックの数と順序に依存するjsXが必要です。ジョイスティックが複数接続されていて、js0以外を使用している場合は、joy_devパラメータを使用して起動ファイルにアドレスを渡してください。
 ### Running Redtail ArduCopter controller
+ROSを使用して無人機を制御できるようにするには、MavlinkプロトコルとROSインタフェースの間のブリッジであるMavrosパッケージを使用する必要があります。 mavrosノードを実行し、自動的にシミュレータに接続する起動ファイルを用意しました。
+```
+$ roslaunch px4_controller ap_sim_mavros.launch
+```
+シミュレータポートを変更したり、別のコンピュータ（たとえばJetson）でシミュレータを実行したり、シミュレータの代わりにハードウェアを使用したりする場合は、適切なfcu_urlパラメータを起動ファイルに渡します。
+
+この起動ファイルは、Redtailコントローラにも必要なROSジョイノードを起動します。コンテナを起動する前にジョイスティックをコンピュータに接続してください。そうしないと、コンテナに表示されず、コンテナを再起動する必要があります。 / dev / input / folderをチェックしてジョイスティックが表示されているかどうかを確認するには、Xが接続されているジョイスティックの数と順序に依存するjsXが必要です。ジョイスティックが複数接続されていて、js0以外を使用している場合は、joy_devパラメータを使用して起動ファイルにアドレスを渡してください。
+
+Redtail ArduCopterコントローラの実行
+Redtailコントローラノードは、ArduCopter、PX4、およびAPMRoverで同じです。 vehicle_typeパラメータの正しい指定は非常に重要です。パラメータを気にせずにArduPilotのコントローラを実行できるROS起動ファイルを用意しました。
+
+前のノードが完全に初期化されるのを待ち、それが正しく動作し、mavrosがシミュレータに接続されていることを確認します。コンテナに接続された新しい端末で、次のROS起動ファイルを起動します。
+
+px4_controller ap_sim_controller.launchを起動します。
+コントローラはFCUにハンドシェークコマンドを送信し、GUIDEDモードの場合は無人機を置いてドローンを作動させようとします。アーミングが成功すると、自動的に無人機がオフになり、DNNのジョイスティックからの制御コマンドを待ちます。
+
+ガゼボウィンドウを開き、ドローンが離陸し、ホバリングするのを見てください。コントローラー（ジョイスティック）を使って無人機をナビゲートしてみてください。 GazeboとSITLのマップを並べて開くと、両方のドローンが動いているのがわかります。
+
+コントローラの軸が無人機の軸と一致しない場合は、適切なjoy_typeパラメータを起動ファイルに渡します。
+
+
 ### Running DNN for controlling the drone
+偽ビデオ入力（例えば、静止画像またはビデオ）を使用してDNNおよびコントローラで完全なシミュレーションを実行するために、trailnet_ap_debug.launch起動ファイルをredtail_debug ROSパッケージに提供しました。
+
+これらは正しく動作するように設定する必要がある重要なパラメータです。
+
+prototxt_pathは、TrailNetカフェprototxtファイルへのパスです。
+
+デフォルトパスでは、/data/folderのルートにredtailリポジトリが存在するとみなされます。
+
+
+model_pathは、TrailNetカフェモデルファイルへのパスです。デフォルトパスでは、redtailリポジトリは/data/folderのルートに存在します。
+
+
+media_pathは、ネットワークにフィードしたい偽のメディアファイルのアドレスです。トレイルイメージまたはビデオです。
+
+is_videは、メディアファイルが静止画像であるかビデオクリップであるかを判断することです。 
+
+falseに設定すると、ノードはビデオをフェイクするために30Hzでイメージをパブリッシュします。
+
+起動ファイルを起動することができます：
+,,,
+$ roslaunch redtail_debug trailnet_ap_debug.launch
+,,,
+rostopic listを実行して/ trails_dnn / network /出力トピックが存在することを確認します。追加のチェックとして、トピックは、rostopic echo / trails_dnn / network / outputを実行することによってデータをチェックすることができます。出力は次のようになります。
+```
+   header:
+      seq: 96
+      stamp:
+        secs: 1501020201
+        nsecs: 514571455
+      frame_id: ''
+    height: 1
+    width: 1
+    encoding: 32FC6
+    is_bigendian: 0
+    step: 24
+    data: [110, 74, 230, 58, 135, 125, 95, 60, 228, 14, 124, 63, 133, 26, 6, 61, 156, 75, 115, 63, 91, 87, 138, 60]
+```
+データは、サイズが6バイトのローバイト形式の浮動小数点配列であり、あまり読み込めないことに注意してください。 float配列に変換するには、単純なPythonスクリプトを使用します。
+```
+    import struct
+    data = bytearray([110, 74, 230, 58, 135, 125, 95, 60, 228, 14, 124, 63, 133, 26, 6, 61, 156, 75, 115, 63, 91, 87, 138, 60])
+    print(struct.unpack('<%df' % (len(data) / 4), data))
+```
+以下は、ネットワークのサンプル出力です（2ヘッド、それぞれ3方向softmax）。
+第1のヘッドは最初の3つの値を生成し、ドローンがそれぞれ左に回転する確率、中央または右に回転する確率を表す。
+最後の3つの値は、ドローンがそれぞれオフセット、センタリングまたは右オフセットのままになる確率を表す、変換ヘッドの出力です。
+この場合、ドローンがトレイルの右側に回転する確率は〜98％であり、ドローンがトレイルの中心にある確率は〜95％です（横方向にオフセットされていない）。
+```
+    （0.0017569789197295904,0.013640767894685268,09846022129058838,0.03274013474583626,0.9503724575042725,0.016887357458472252）
+```
+ガゼボに切り替えて無人機がホバリングしていることを確認してください。
+ジョイスティックのAボタンを押してドローンフライを見てください！ DNNコントロールを無効にするには、Bボタンを押します。
+フライト中いつでも、ジョイスティックからのDNN動作を無効にすることができます。
 # Trail navigation using Google Maps API in Gazebo simulator
+Gazeboシミュレータの地面としてGoogle Mapsの衛星ビューを使用することは可能です。  
+この機能を使用して、Gazeboの軌跡の衛星ビューを挿入し、このシステムを使用して自律的に軌跡をナビゲートしました。  
+私たちはGazeboでロードのSFUのトレイルをガゼボの世界に用意し、IRISクワッドコピターの修正版を世界に追加しました。
 ### Preparing the simulator
+この世界を使用するには、次の要件が必要です。
+
+ここから取得できるGoogle APIキー。あなたのAPIキーを入力してください（私たちはこの行でのみ "静的マップ"機能を使用します）。
+IRIS無人機の修正版では、固定角度0.6 radの "Small gimball 2D"と/ camera / image_rawトピックに画像を公開するためのROSCameraPluginを使用しています。 Gazeboがこのモデルを見つけることができるようにするには、このモデルが保存されているアドレスをGAZEBO_MODEL_PATHに追加する必要があります。
+$ export GAZEBO_MODEL_PATH = <Path_to_redtail_cloned_repo> / ros / packages / redtail_debug / gazebo
+ドッカーコンテナを使用している場合、このパスは/ data / redtail / ros / packages / redtail_debug / gazeboになります。
+
+$ export GAZEBO_MODEL_PATH = / data / redtail / ros / packages / redtail_debug / gazebo
+これをbashrcに追加して、あなたが世界を起動する必要があるたびにそれを入力しないようにすることができます：
+
+echo 'export GAZEBO_MODEL_PATH = / data / redtail / ros / packages / redtail_debug / gazebo' >>〜/ .bashrc
+ソース〜/ .bashrc
+[オプション]あなたのArduCopter SITLが自分の地図上の無人機の正しい位置と軌跡を表示したい場合（上のビデオに示すように）、この位置をArduPilotの自動テスト位置リストに追加し、その場所に無人機をロードする必要があります-L <あなたの場所名>をsim_vehicle.pyに渡してSITLを実行します。 dockerイメージの場所リストにワールドファイルに設定されている現在の場所を追加するには：
+$ echo `SFUTrail = 49.2699951、-122.8953930,0,0` >>〜/ ardupilot / Tools / autotest / locations.txt
 ### Running components
+Gazeboのすべての設定が正しく行われていると、redtail_debugパッケージからGazeboの起動ファイルを起動すると、Gazeboシミュレータが起動し、Googleマップの画像が地面として表示され、IRISが中央に配置されます。
+
+$ roslaunch redtail_debug ap_gazebo.launch
+これは次のようになります：
+
+GoogZebo + IRIS
+
+次のエラーが表示され、画像をダウンロードした後にGazeboがクラッシュする場合があります。
+
+ダムブースト::リネームエラー
+
+boost :: renameが存在しない場合は、目的のフォルダを作成するので、Gazeboのmodelsフォルダを自分で作成してシミュレータを起動してください：
+
+$ cd〜/ .gazebo
+$ mkdirモデル
+Gazeboを実行した後、ArduPilot SITLを実行する時間。別の端末で：
+
+$ cd〜/ ardupilot / ArduCopter
+$ sim_vehicle.py -L SFUTrail -f gazebo-iris -D --map
+ArduCopter SITLを開くべきである：
+
+SFUのArduCopter
+
+/ dev / input / js0以外のアドレスであれば、ジョイスティックが接続され、/ dev / input / js *として検出されていることを確認してください。別の端末でmovros soを起動すると、次の起動ファイルにjoy_dev引数を使用して正しいアドレスを渡します。 ROSコントローラがシミュレータと通信できること：
+
+$ roslaunch px4_controller ap_sim_mavros.launch
+今すぐ別の端末の起動でRedtailコントローラを実行する時間ap_sim_controller.launch：
+
+$ roslaunch px4_controller ap_sim_controller.launch
+ノードが初期化されて無人機に接続するのを待ってから、無人機が離陸して1.5メートルの高度を得るはずです。その後、ジョイスティックコントローラーを使用してドローンを簡単にコントロールすることができます。
+
+独立したトレイルフォローにDNNを使用する場合は、別の端末で：
+
+$ roslaunch redtail_debug trailnet_ap_debug.launch
+コントローラーのジョイスティックボタン0（AまたはX）を押して、TrailNetを使用して自律的にトレローに従うドローンを見ると、コントローラーのボタン1（BまたはO）を押して自律航法を止めることができます。あなたのコントローラーのチェック/ジョイトピックで正しいボタンを見つけるには
 # Required Components List
+提供されているDockerイメージを使用することを強くお勧めしますが、コンピュータから直接システムをインストールして実行する場合は、Dockerイメージ内のすべてのコンポーネントの一覧を以下に示します。
+* GStreamer
+* Gazebo 8
+* Ardupilot Gazebo Plugin & Models
+* PX4tools
+* DroneKit Python
+* Pymavlink
+* MAVLink
+* ArduPilot Project
+* ROS Kinetic
+* OpenCV 3.3.1 (custom build)
+* NVIDIA TensorRT TensorRT 3.0.4 for Ubuntu 16.04 and CUDA 9.0
+* Google cloud API key
 
