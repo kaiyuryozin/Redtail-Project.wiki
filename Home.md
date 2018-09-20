@@ -1,4 +1,4 @@
-2018年９月20日　kaiyuryozin　翻訳開始
+元文　ArduPilot/redtail　2018年９月20日　kaiyuryozin　翻訳開始
 
 # はじめに
 　このプロジェクトでは、オリジナルのNVidia RedtailプロジェクトにArduCopterのサポートを追加するつもりです。
