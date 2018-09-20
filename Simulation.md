@@ -13,29 +13,31 @@ Nvidia Dockerを使用するには、NVIDIA Docker対応のDockerパッケージ
 
 システムにDockerの他の/旧バージョンがインストールされていないことを確認してください：
 
-`$ sudo apt-get remove docker docker-engine docker.io`
-
+```
+$ sudo apt-get remove docker docker-engine docker.io
+```
 
 Docker Repositoryを使用してDocker CEをインストールする
 
-`$ sudo apt install apt-transport-https ca-certificates curl software-properties-common`
+```
+$ sudo apt install apt-transport-https ca-certificates curl software-properties-common
+$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+$ sudo add-apt-repository \  
+   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \  
+   $(lsb_release -cs) \      
+   stable"
+$ sudo apt update
+$ sudo apt install docker-ce
+```
 
-`$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
-
-`$ sudo add-apt-repository \`
-   `"deb [arch=amd64] https://download.docker.com/linux/ubuntu \`
-   `$(lsb_release -cs) \`
-   `stable"`
-
-`$ sudo apt update`
-
-`$ sudo apt install docker-ce`
 
 
 Install Docker CE using Docker Repository
 [オプション]インストールが成功したかどうかを確認できます：
 
-`$ sudo docker run hello-world  `
+```
+$ sudo docker run hello-world  
+```
 ### Install NVIDIA Docker to passthrough GPUs
 ### Building Docker image
 ### Creating container
