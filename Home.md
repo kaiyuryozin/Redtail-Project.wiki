@@ -20,3 +20,4 @@ Jetsonモジュールが必要です。
 このような無人機を準備している場合は、この手順に従って無人機を準備して飛行を開始してください。
 # 参考文献
 NVIDIA-Jetson / redtail Wiki
+https://github.com/ArduPilot/redtail/wiki
