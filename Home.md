@@ -1,4 +1,5 @@
-Sepehr MohaimenianPourはこのページを編集しました8月14日・3回の改訂　　2018年９月20日　kaiyuryozin　翻訳
+Sepehr MohaimenianPourはこのページを編集しました8月14日・3回の改訂　　2018年９月20日　kaiyuryozin　翻訳開始
+
 # はじめに
 　このプロジェクトでは、オリジナルのNVidia RedtailプロジェクトにArduCopterのサポートを追加するつもりです。
 このWikiは元のプロジェクトのWikiを補完するもので、ArduPilotのサポートのために行った変更のみをカバーしています。 
