@@ -9,6 +9,33 @@ Dockerは、ユーザーがホストシステムからすべてのソフトウ�
 
 Docker用のNVIDIA Container Runtimeを利用してGPUをドッカーにパススルーし、NVIDIA GPUを活用したDockerコンテナを構築して実行することができます。
 ### Install Docker CE
+Nvidia Dockerを使用するには、NVIDIA Docker対応のDockerパッケージに基づいてサポートされているDockerバージョンをインストールする必要があります。 システムにDocker CEをインストールすることをお勧めします.Docker CEをUbuntu 16.04にインストールするのに必要な最小限のコマンドはここにあります。 詳細が必要な場合は、UbuntuのGet Docker CE | ドッカーのドキュメンテーション。
+
+システムにDockerの他の/旧バージョンがインストールされていないことを確認してください：
+
+`$ sudo apt-get remove docker docker-engine docker.io`
+
+
+Docker Repositoryを使用してDocker CEをインストールする
+
+`$ sudo apt install apt-transport-https ca-certificates curl software-properties-common`
+
+`$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+
+`$ sudo add-apt-repository \`
+   `"deb [arch=amd64] https://download.docker.com/linux/ubuntu \`
+   `$(lsb_release -cs) \`
+   `stable"`
+
+`$ sudo apt update`
+
+`$ sudo apt install docker-ce`
+
+
+Install Docker CE using Docker Repository
+[オプション]インストールが成功したかどうかを確認できます：
+
+`$ sudo docker run hello-world  `
 ### Install NVIDIA Docker to passthrough GPUs
 ### Building Docker image
 ### Creating container
