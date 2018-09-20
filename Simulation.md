@@ -138,25 +138,16 @@ px4_controller ap_sim_controller.launchを起動します。
 偽ビデオ入力（例えば、静止画像またはビデオ）を使用してDNNおよびコントローラで完全なシミュレーションを実行するために、trailnet_ap_debug.launch起動ファイルをredtail_debug ROSパッケージに提供しました。
 
 これらは正しく動作するように設定する必要がある重要なパラメータです。
-
 prototxt_pathは、TrailNetカフェprototxtファイルへのパスです。
-
 デフォルトパスでは、/data/folderのルートにredtailリポジトリが存在するとみなされます。
-
-
 model_pathは、TrailNetカフェモデルファイルへのパスです。デフォルトパスでは、redtailリポジトリは/data/folderのルートに存在します。
-
-
 media_pathは、ネットワークにフィードしたい偽のメディアファイルのアドレスです。トレイルイメージまたはビデオです。
-
 is_videは、メディアファイルが静止画像であるかビデオクリップであるかを判断することです。 
-
 falseに設定すると、ノードはビデオをフェイクするために30Hzでイメージをパブリッシュします。
-
 起動ファイルを起動することができます：
-,,,
+```
 $ roslaunch redtail_debug trailnet_ap_debug.launch
-,,,
+```
 rostopic listを実行して/ trails_dnn / network /出力トピックが存在することを確認します。追加のチェックとして、トピックは、rostopic echo / trails_dnn / network / outputを実行することによってデータをチェックすることができます。出力は次のようになります。
 ```
    header:
