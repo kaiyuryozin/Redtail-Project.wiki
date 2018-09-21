@@ -85,3 +85,70 @@ rosrun gscam gscam
 別のオプションは、事前記録されたrosbagファイルを使用することです。  
 詳細については、ROS wikiを参照してください。  
 
+# PX4 and ROS Docker setup
+1. Redtail Docker イメージを使用できない場合は、イメージを手動で構築するオプションがあります。  
+   
+以下のセクションでは、そのようなプロセスについて説明します。  
+
+Docker Hubには、PX4ファームウェア、シミュレーションツール、ROS Indigoを含むpx4-dev-rosイメージが含まれています。  
+ 
+Dockerコンテナを作成するには、PX4開発者ページの指示に従ってください。  
+
+注意：最新のタグではなく、px4io/px4-dev-ros：v1.0を必ず取り出してください。    
+
+tools/simulation/run_px4_docker.shスクリプトは、既存のDockerコンテナへの新規作成/追加を簡単にします。 
+ 
+スクリプトには4つのオプションのパラメータがあります。    
+```
+run_px4_docker.sh [container_name] [host_data_dir] [container_data_dir] [NVIDIA_named_volume]
+```
+container_nameはコンテナの名前（デフォルトはpx4-ros）、host_data_dirはコンテナにマウントするディレクトリのフルパス（デフォルトは/ data）、container_data_dirはコンテナ内のディレクトリへの完全パスhost_data_dirがマップされ（デフォルト：/ data）、NVIDIA_named_volumeはNVIDIAドライバをマッピングするボリュームの名前です（下記参照）。  
+
+ホストからコンテナへのディレクトリのマッピングは、異なるコンテナ間でのソースコードとデータの簡単な共有を可能にします。  
+
+フルシミュレーション（DNN +コントローラ）を実行するには、NVIDIAドライバの適切なマッピングが必要です。  
+# NVIDIA GPU and CUDA support (optional)
+デフォルト設定でスクリプトを実行すると、コントローラの実行とデバッグにのみ使用できるコンテナが作成されます。    
+シミュレータでDNNノードを実行する場合は、いくつかの追加手順が必要です。  
+このような構成では、最新のドライバとNVIDIA Dockerを備えたNVIDIA GPUが必要です。  
+
+### Creating container with NVIDIA GPU support
+Dockerという名前のボリュームが、現在インストールされているドライバのバージョンにマップされているかどうかを調べます。
+```
+docker volume ls
+```
+出力の例：
+```
+DRIVER              VOLUME NAME
+nvidia-docker       nvidia_driver_378.13
+```
+これは、NVIDIA Dockerによって作成された名前付きボリュームです。  
+ボリュームのバージョンがホストマシン上のNVIDIAドライバのバージョンと一致していることを確認します。  
+ドライバのバージョンは、nvidia-smiコマンドを実行することで取得できます。  
+run_px4_docker.shを4つのパラメータすべてで実行し、最後のパラメータはボリュームの名前（nvidia_driver_378.13）です。  
+たとえば、次のようになります。
+```
+./run_px4_docker.sh px4-ros-cuda /data/ /data/ nvidia_driver_378.13
+```
+コンテナに入ったら、次のコマンドを実行して.bashrcファイル内の必要な環境変数を更新します。
+```
+echo "export PATH=\$PATH:/usr/local/nvidia/bin:/usr/local/cuda/bin" >> $HOME/.bashrc
+echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:/usr/local/nvidia/lib64:/usr/local/cuda/lib64" >> $HOME/.bashrc
+echo "export LIBRARY_PATH=\$LIBRARY_PATH:/usr/local/cuda/lib64/stubs" >> $HOME/.bashrc
+```
+コンテナを終了し、次のコマンドを実行して再起動して再接続します。  
+```
+./run_px4_docker.sh px4-ros-cuda
+```
+コンテナに入れたら、nvidia-smiユーティリティを実行してGPUにアクセスできることを確認します。  
+
+### CUDAツールキットのインストール
+Ubuntu 14.04（.runfile）用のCUDA Toolkit 8.0をダウンロードしてください。  
+このパッケージには、CUDA Toolkit、サンプル、およびドライバが付属しています。  
+ツールキットのみをインストールする必要があります。  
+ドライバをインストールしないでください（サンプルはオプションです）。  
+コマンドラインの例：
+```
+./cuda_8.0.61_375.26_linux.run --silent --toolkit
+```
+nvcc --versionを実行してNVCCコンパイラを実行できることを確認します。
