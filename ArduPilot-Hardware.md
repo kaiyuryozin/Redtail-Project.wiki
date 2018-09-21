@@ -1,5 +1,61 @@
 # Introduction
+以下のコンポーネントを搭載し、ArduCopterを実行している任意の無人機を使用して、これらの手順を使用してNVIDIA Redtailプロジェクトを実行することができます。
+```
+Any of NVIDIA Jetson TX1/TX2 as companion computer
+An optical flow sensor for navigation in GPS denied environments
+A rangefinder sensor required by optical flow sensor
+A front facing camera connected to the companion computer
+```
+```
+コンパニオンコンピュータとしてのNVIDIA Jetson TX1 / TX2のいずれか
+GPS拒否環境でのナビゲーション用オプティカルフローセンサー
+オプティカルフローセンサが必要とするレンジファインダセンサ
+コンパニオンコンピュータに接続された正面向きのカメラ
+```
+ハードウェアの選択はこのwikiの範囲外ですが、ここではこのプロジェクトのハードウェアとデザインの選択についての情報を見つけることができます。
 # Installing this project on companion computer
+コンパニオンコンピュータを準備し、ApsyncをTX1/TX2にインストールしたことを前提としています。  
+この場合、コンパニオンコンピュータは、SSIDとパスワードがardupilotとして設定されたWiFiアクセスポイントを作成します。  
+このモジュールにAuvidea J120ブレイクアウトボードを使用している場合は、Jetsonボードに小型WiFiアンテナを追加することをお勧めします。 
+
+Taoglas Limited FXP522.A.07.A.001デュアルチャネル3dBiアンテナは非常に小さく、平らに置くことができますまた、数メートル離れた場所からWiFiを使用してJetsonモジュールに接続できるほど強力です。  
+
+JetsonモジュールからSSHできるコンピュータを使用して、このWiFiアクセスポイントに接続します。  
+ApsyncはJetsonのアプリケーション同期ユーザー名を作成し、デフォルトログインとして設定し、インストール中にこのアカウントのパスワードを設定するよう求めます。  
+また、モジュールのデフォルトのIPアドレスを10.0.1.128の静的アドレスに設定します。  
+/etc/hostsの既知のホストにpsync 10.0.1.128を追加して、SSHのホスト名を使用することができます。  
+```
+$ ssh apysync@10.0.1.128
+```
+このログイン処理を高速化し、ログインごとにパスワードを入力しないようにするには、ssh-copy-idを使用するか、次のエイリアスを定義することをお勧めします。
+```
+$ echo 'alias sshap="sshpass -p '<your-password>' ssh apsync@10.0.1.128"' >> ~/.bashrc
+$ source ~/.bashrc
+```
+将来的にSSHを使用することができます：  
+```
+$ sshap
+```
+すべての依存関係をダウンロードしてインストールし、このプロジェクトのコードをビルドするシェルスクリプトが用意されています。  
+JetsonモジュールがJ120に接続されたLANケーブルを介してインターネットにアクセスできることを確認してください。  
+```
+$ wget https://raw.githubusercontent.com/Voidminded/redtail/master/ros/scripts/jetson_ros_install.sh
+$ ./jetson_ros_install.sh
+```
+このスクリプトでは、ライセンスを受け入れ、aptitudeからROSなどの依存関係をインストールするためのスーパーユーザーのパスワードを入力するなどの小さな対話が必要です。  
+このスクリプトはすべての依存関係をインストールし、このプロジェクトのコピーをクローン作成し、Python Catkinツールを使用して ~/wsにCatkinワークスペースを作成し、必要なコードをすべてビルドします。  
+
+mavros経由でmavlinkと通信するには、mavlink-routerにUDPポートを開いていることを確認してください。  
+~/start_mavlink-router/mavlink-router.confを編集し、最後に以下を追加してください：  
+```
+[UdpEndpoint to_ros]
+Mode = Normal
+Address = 127.0.0.1
+Port = 14855
+```
+
+このスクリプトが終了すると、テストして飛ぶ準備が整いました。  
+
 # Testing the components for the first time after installation
 ### Camera and DNN
 ### TrailNet_RViz
