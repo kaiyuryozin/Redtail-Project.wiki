@@ -1,4 +1,4 @@
 Welcome to the redtail wiki!
 
-日本語に翻訳してみました。
+日本語に翻訳しています。
 
