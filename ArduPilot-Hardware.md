@@ -80,9 +80,28 @@ $ export ROS_IP=10.0.1.20
 $ rviz -d <path-to-redtail-repo-on-host-pc>/ros/packages/redtail_debug/rviz/ap.rviz
 ```
 無人機を歩道に向けて、あなたは次のように見えるはずです：
-![](https://github.com/NVIDIA-Jetson/redtail/wiki/images/TrailNet_RViz.png)
-### TrailNet_RViz
+![](https://github.com/NVIDIA-Jetson/redtail/wiki/images/TrailNet_RViz.png)  
+
+注：あなたのホストIPが10.0.1.20以外のもの（WiFiアクセスポイントに複数のデバイスを接続している場合）の場合は、適切なIPアドレスを使用し、正しいhost_ip引数を使って起動ファイルを起動してください。   
+あなたのホストコンピュータに直接ビデオ：
+```
+$ roslaunch redtail_debug ap_gscam_robot.launch host_ip：= <your-host-ip>
+```
 ### Mavros and joystick
+ワイヤレスジョイスティックのドングルをJ120の2番目のUSBポートに接続し、/dev/input/js *で確認してから、次の起動ファイルを使用してjoyノードとmavrosノードを起動します。  
+```
+$ roslaunch px4_controller ap_robot_mavros.launch
+```
+ジョイスティックのアドレスが異なる場合、またはmavrosのmavlink-routerに14655以外のポートを開いている場合は、起動ファイルを編集するか、起動ファイルの引数として渡してください：
+```
+$ roslaunch px4_controller ap_robot_mavros.launch joy_dev=/dev/input/<your-joy-address> fcu_url="udp://:<your-mavros-port-in-mavlink-router>@
+```
+このファイルを起動した後、mavrosはmavlinkに接続し、FCU情報を端末に表示する必要があります。  
+ジョイスティックをテストするには、別の端末で：
+```
+$ rostopic echo /joy
+```
+ジョイスティックからのすべてのメッセージが表示され、自律航法をトリガして停止する必要があるジョイスティックのボタン0と1、高度変更の場合は軸0、マニュアルヨー補正の場合は1、手動の前後移動の場合は3 。
 # Flying
 ### Safety warning
 ### Pre-launch steps
