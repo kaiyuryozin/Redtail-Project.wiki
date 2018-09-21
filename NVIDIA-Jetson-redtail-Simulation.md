@@ -152,3 +152,62 @@ Ubuntu 14.04（.runfile）用のCUDA Toolkit 8.0をダウンロードしてく�
 ./cuda_8.0.61_375.26_linux.run --silent --toolkit
 ```
 nvcc --versionを実行してNVCCコンパイラを実行できることを確認します。
+
+231/5000
+### cuDNNのインストール
+cuDNN v6をダウンロードして、CUDA 8.0（ランタイムライブラリ）用のDebianパッケージをインストールしてください。  
+ 例えば：
+```
+dpkg -i libcudnn6_6.0.21-1 + cuda8.0_amd64.deb
+```
+パッケージが正常にインストールされたことを確認します。 
+```
+dpkg -l | grep cudnn
+```
+### TensorRTのインストール
+CUDA 8.0のTensorRT v2 tarファイルをダウンロードしてください。  
+Debianパッケージのインストールにはいくつかの問題があることが知られているので、tarファイルからのインストールをお勧めします。  
+ ファイルを解凍し、環境変数を更新します。
+```
+TENSORRT_BASE_DIR=/opt/tensorrt
+TENSORRT_DIR=${TENSORRT_BASE_DIR}/TensorRT-2.1.2
+tar -xf TensorRT-2.1.2.x86_64.cuda-8.0-14-04.tar.bz2 -C ${TENSORRT_BASE_DIR}
+echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${TENSORRT_DIR}/lib" >> $HOME/.bashrc
+echo "export LIBRARY_PATH=\$LIBRARY_PATH:${TENSORRT_DIR}/lib" >> $HOME/.bashrc
+echo "export CPATH=\$CPATH:${TENSORRT_DIR}/include" >> $HOME/.bashrc
+```
+giexecユーティリティを実行してインストールを確認します。
+```
+${TENSORRT_DIR}/bin/giexec
+```
+### CUDAをサポートするOpenCVのインストール
+DNNノードには、CUDAサポートがインストールされたOpenCVが必要です。  
+すでにOpenCV 2.4がコンテナにインストールされていますが、CUDAをサポートせずにコンパイルされています。  
+以下の手順に従って、ソースからOpenCV 2.4をビルドしてインストールします。   
+```
+cd ~
+git clone https://github.com/opencv/opencv.git
+cd opencv
+git checkout 2.4.13.2
+mkdir build
+cd build
+cmake -D CMAKE_BUILD_TYPE=RELEASE \
+    -D CMAKE_INSTALL_PREFIX=/usr/local \
+    -D WITH_CUDA=ON \
+    -D ENABLE_FAST_MATH=1 \
+    -D CUDA_FAST_MATH=1 \
+    -D WITH_CUBLAS=1 \
+    ..
+make -j4
+make install
+```
+
+注：ビルドに失敗した場合は、次のスニペットをcmakeコマンドに追加して、やり直してください。
+```
+-D CUDA_CUDA_LIBRARY=/usr/local/cuda/lib64/stubs/libcuda.so
+```
+
+以下　作業中
+
+# Building PX4 software stack
+# Connecting QGroundControl to simulator
