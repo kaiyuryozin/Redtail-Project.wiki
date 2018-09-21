@@ -57,7 +57,30 @@ Port = 14855
 このスクリプトが終了すると、テストして飛ぶ準備が整いました。  
 
 # Testing the components for the first time after installation
+これですべてのコンポーネントがインストールされ、コンポーネントをテストしてすべてが機能することを確認します。
 ### Camera and DNN
+goscamを使用してJ120のUSBに接続されたUSBカメラを起動し、TrailNet CNNノードを実行し、Redtailデバッグノードを使用してデバッグ情報を提供するROS起動ファイルがあります。　　
+試してください：
+```
+$ roslaunch redtail_debug ap_gscam_robot.launch
+```
+CNNをはじめて実行する場合、モデルがコンパイルされて読み込まれるまでに時間がかかります。  
+コンパイルされたモデルはキャッシュされるので、初めての遅延だけです。  
+これを実行すると、カメラは/ camera / image_raw ROSトピックの画像のストリーミングを開始し、caffe_rosノードはこのトピックを購読し、画像を使用してTrailNetを使用して無人機の回転角度を選択します。  
+
+ホストコンピュータでrvizを実行して、イメージとモデルの出力を確認し、すべてが正しく動作していることを確認できます。  
+ホストコンピュータをJetson上のROSコンポーネントに接続させたい場合は、ホストコンピュータのIPアドレスがJESON上であれば、ROS_IPとROS_MASTER_URIを作業端末にエクスポートする必要があります（または推奨しませんがbashrcに追加してください） 10.0.1.20（WiFiアクセスポイントによって割り当てられた最初のIPアドレス）  
+```
+$ export ROS_MASTER_URI=http://10.0.1.128:11311
+$ export ROS_IP=10.0.1.20
+```
+
+これでホストコンピュータでrvizを実行し、このファイルを使用してイメージとCNNモデルの出力を確認できます：
+```
+$ rviz -d <path-to-redtail-repo-on-host-pc>/ros/packages/redtail_debug/rviz/ap.rviz
+```
+無人機を歩道に向けて、あなたは次のように見えるはずです：
+![](https://github.com/NVIDIA-Jetson/redtail/wiki/images/TrailNet_RViz.png)
 ### TrailNet_RViz
 ### Mavros and joystick
 # Flying
