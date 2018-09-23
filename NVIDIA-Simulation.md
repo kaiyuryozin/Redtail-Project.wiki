@@ -41,7 +41,7 @@ Redtailソースはホスト上に配置され、すべてのコンテナで共�
 catkinワークスペースへの適切なシンボリックリンクを作成し、コンポーネントをビルドするには、コンテナから次のスク
 リプトを実行します。
 ```
-~/build_redtail.sh/data/src/redtail
+~/build_redtail.sh　/data/src/redtail
 ```
 必要に応じてパスを交換してください。
 # Running components
