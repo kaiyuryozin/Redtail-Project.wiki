@@ -1,6 +1,6 @@
 Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
 
-NVIDIA Jetson Redtail Project | ArduPiolot-redtail  Project の　Wiki　を　日本語に翻訳しています。
+**NVIDIA Jetson Redtail Project | ArduPiolot-redtail  Project の　Wiki**　を　日本語に翻訳しています。
 
 ```
 Dockerfile.kinetic | Ardupilot.kinetic の６４行目 # pip の後ろ 　　
