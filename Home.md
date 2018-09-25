@@ -6,12 +6,11 @@ Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
 
 ![TBS Discovery ](https://github.com/NVIDIA-Jetson/redtail/wiki/images/Skypad-Hero%20Shot.jpg)
 
-
 ![AION Robotics R1](https://blog-imgs-122-origin.fc2.com/k/a/i/kaiyuryozin/1536563441vaVGp8FyJEFYHIS1536563440.gif)  
 
-[GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera (NVIDIA Redtail)](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera-nvidia-redtail/31933)
+> `[GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera (NVIDIA Redtail)](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera-nvidia-redtail/31933)`
 
-[GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera/30021?u=voidminded)
+> `[GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera/30021?u=voidminded)`
 
 > ```
 > Dockerfile.kinetic | Ardupilot.kinetic の６４行目 # pip の後ろ 　　
