@@ -2,11 +2,9 @@ Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
 
 **NVIDIA Jetson Redtail Project | ArduPiolot-redtail  Project の　Wiki**　を　翻訳しています。
 
-![TBS Discovery ](https://github.com/NVIDIA-Jetson/redtail/wiki/images/Skypad-Hero%20Shot.jpg)
-
 ![AION Robotics R1](https://blog-imgs-122-origin.fc2.com/k/a/i/kaiyuryozin/1536563441vaVGp8FyJEFYHIS1536563440.gif)  
 
-画像は「[NVStereoNet depth DNN and Elbrus Visual Odometry with a Generic Stereo Camera by Nikolai Smolyanskiy](https://youtu.be/T7-IxCW1UlA?list=PL3Aa4PwAWy-dg3dAAQTgGM2bxh3ibx2GK)」による
+![TBS Discovery ](https://github.com/NVIDIA-Jetson/redtail/wiki/images/Skypad-Hero%20Shot.jpg)
 
 ```
 Dockerfile.kinetic | Ardupilot.kinetic の６４行目 # pip の後ろ 　　
