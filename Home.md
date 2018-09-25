@@ -4,9 +4,10 @@ Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
 
 **NVIDIA Jetson Redtail Project | ArduPiolot-redtail  Project の　Wiki**　を　翻訳しています。
 
-![AION Robotics R1](https://blog-imgs-122-origin.fc2.com/k/a/i/kaiyuryozin/1536563441vaVGp8FyJEFYHIS1536563440.gif)  
-
 ![TBS Discovery ](https://github.com/NVIDIA-Jetson/redtail/wiki/images/Skypad-Hero%20Shot.jpg)
+
+
+![AION Robotics R1](https://blog-imgs-122-origin.fc2.com/k/a/i/kaiyuryozin/1536563441vaVGp8FyJEFYHIS1536563440.gif)  
 
 [GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera (NVIDIA Redtail)](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera-nvidia-redtail/31933)
 
