@@ -16,10 +16,10 @@ Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
 ```
 Dockerfile.kinetic | Ardupilot.kinetic の６４行目 # pip の後ろ 　　
 ６５行目に && pip install pip==9.0.1 \ を  追加で、Docker image 作成成功です。
-```
+
 ![](https://blog-imgs-122.fc2.com/k/a/i/kaiyuryozin/20180923102937d76.png)  
 
-
+```
 
 ディープ・ラーニングを用いたDRONEとROVERのための自律視覚ナビゲーション・コンポーネント。  開始方法の詳細については、wikiを参照してください。  
 
