@@ -2,6 +2,8 @@ Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
 
 **NVIDIA Jetson Redtail Project | ArduPiolot-redtail  Project の　Wiki**　を　翻訳しています。
 
+![](https://github.com/NVIDIA-Jetson/redtail/wiki/images/Skypad-Hero%20Shot.jpg)
+
 ```
 Dockerfile.kinetic | Ardupilot.kinetic の６４行目 # pip の後ろ 　　
 ６５行目に && pip install pip==9.0.1 \ を  追加で、Docker image 作成成功です。
