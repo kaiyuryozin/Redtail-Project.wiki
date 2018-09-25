@@ -6,6 +6,8 @@ Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
 
 ![TBS Discovery ](https://github.com/NVIDIA-Jetson/redtail/wiki/images/Skypad-Hero%20Shot.jpg)
 
+[GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera (NVIDIA Redtail)](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera-nvidia-redtail/31933)
+
 ```
 Dockerfile.kinetic | Ardupilot.kinetic の６４行目 # pip の後ろ 　　
 ６５行目に && pip install pip==9.0.1 \ を  追加で、Docker image 作成成功です。
