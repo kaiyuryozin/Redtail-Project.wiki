@@ -12,13 +12,6 @@ Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
 
 > [GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera/30021?u=voidminded)
 
-> ```
-> Dockerfile.kinetic | Ardupilot.kinetic の６４行目 # pip の後ろ 　　
-> ６５行目に && pip install pip==9.0.1 \ を  追加で、Docker image 作成成功です。
-> ```
-
-> ![](https://blog-imgs-122.fc2.com/k/a/i/kaiyuryozin/20180923102937d76.png)  
-
 ディープ・ラーニングを用いたDRONEとROVERのための自律視覚ナビゲーション・コンポーネント。  開始方法の詳細については、wikiを参照してください。  `
 
 このプロジェクトには、森林や歩道などの非常に非構造化された環境を自律的にナビゲートできる無人機や陸上車両をユーザーが作成できるようにする、ディープニューラルネットワーク、コンピュータビジョンと制御コード、ハードウェアの指示とその他のアーティファクトが含まれています。  ナビゲーションはNVIDIAのJetson組み込みプラットフォーム上で実行されています。   ArXivの論文では、TrailNetおよびその他のランタイムモジュールについて詳しく説明しています。  `
