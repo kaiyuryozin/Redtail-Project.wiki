@@ -4,7 +4,9 @@ Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
 
 　　　　　　　　　　[AI SelfPilot](http://kaiyuryozin.blog45.fc2.com/blog-entry-17848.html)　　[AI SelfDrive](http://kaiyuryozin.blog45.fc2.com/blog-entry-17859.html)
 
-**[NVIDIA Jetson Redtail Project](https://github.com/NVIDIA-Jetson/redtail/wiki) | [ArduPiolot-redtail Project](https://github.com/ArduPilot/redtail/wiki) の　Wiki**　を　翻訳しています。
+**[NVIDIA Jetson Redtail Project](https://github.com/NVIDIA-Jetson/redtail/wiki) | [ArduPiolot-redtail Project](https://github.com/ArduPilot/redtail/wiki) | [TritonSailor redtail](https://github.com/TritonSailor/redtail/wiki/Getting-Started-with-Autonomous-Navigation-Training-and-Testing-using-airsim_ros-package)
+
+の　Wiki**　を　翻訳しています。
 
 ![AION Robotics R1](https://blog-imgs-122-origin.fc2.com/k/a/i/kaiyuryozin/1536563441vaVGp8FyJEFYHIS1536563440.gif)  
 
