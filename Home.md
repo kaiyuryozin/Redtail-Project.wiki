@@ -1,4 +1,4 @@
-Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail Project　wiki!
+Welcome to the kaiyuryozin　NVIDIA Redtail | ArduPiolot-redtail | TritonSailor redtail Project　wiki!
 
 ![](https://blog-imgs-122.fc2.com/k/a/i/kaiyuryozin/20180923102937d76.png)
 
