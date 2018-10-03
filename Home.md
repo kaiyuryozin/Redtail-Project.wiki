@@ -1,4 +1,4 @@
-Welcome to the kaiyuryozin　[NVIDIA Redtail](https://github.com/NVIDIA-Jetson/redtail/wiki) | [ArduPiolot-redtail ](https://github.com/ArduPilot/redtail/wiki) | [ArduPiolot-redtail](https://github.com/ArduPilot/redtail/wiki) | [TritonSailor redtail](https://github.com/TritonSailor/redtail/wiki/Getting-Started-with-Autonomous-Navigation-Training-and-Testing-using-airsim_ros-package)　Project　wiki!
+Welcome to the kaiyuryozin　[NVIDIA Redtail](https://github.com/NVIDIA-Jetson/redtail/wiki) | [ArduPiolot-redtail](https://github.com/ArduPilot/redtail/wiki) | [TritonSailor redtail](https://github.com/TritonSailor/redtail/wiki/Getting-Started-with-Autonomous-Navigation-Training-and-Testing-using-airsim_ros-package)　Project　wiki!
 
 ![TBS Discovery](https://github.com/NVIDIA-Jetson/redtail/wiki/images/Skypad-Hero%20Shot.jpg)  
 
@@ -6,8 +6,8 @@ Welcome to the kaiyuryozin　[NVIDIA Redtail](https://github.com/NVIDIA-Jetson/r
 
 ![AION Robotics R1](https://blog-imgs-122-origin.fc2.com/k/a/i/kaiyuryozin/1536563441vaVGp8FyJEFYHIS1536563440.gif)  
 
-> [AI SelfPilot](http://kaiyuryozin.blog45.fc2.com/blog-entry-17848.html)  　[AI SelfDrive](http://kaiyuryozin.blog45.fc2.com/blog-entry-17859.html)
-> [GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera (NVIDIA Redtail)](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera-nvidia-redtail/31933)
+> [AI SelfPilot](http://kaiyuryozin.blog45.fc2.com/blog-entry-17848.html)  　[AI SelfDrive](http://kaiyuryozin.blog45.fc2.com/blog-entry-17859.html)  
+> [GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera (NVIDIA Redtail)](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera-nvidia-redtail/31933)  
 > [GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera/30021?u=voidminded)
 
 ディープ・ラーニングを用いたDRONEとROVERのための自律視覚ナビゲーション・コンポーネント。  開始方法の詳細については、wikiを参照してください。  `
