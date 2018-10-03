@@ -1,7 +1,5 @@
 Welcome to the kaiyuryozin　[NVIDIA Redtail](https://github.com/NVIDIA-Jetson/redtail/wiki) | [ArduPiolot-redtail](https://github.com/ArduPilot/redtail/wiki) | [TritonSailor redtail](https://github.com/TritonSailor/redtail/wiki/Getting-Started-with-Autonomous-Navigation-Training-and-Testing-using-airsim_ros-package)　Project　wiki!
 
-![TBS Discovery](https://github.com/NVIDIA-Jetson/redtail/wiki/images/Skypad-Hero%20Shot.jpg)　![AION Robotics R1](https://blog-imgs-122-origin.fc2.com/k/a/i/kaiyuryozin/1536563441vaVGp8FyJEFYHIS1536563440.gif) 
-
 [NVIDIA Jetson Redtail Project](https://github.com/NVIDIA-Jetson/redtail/wiki) | [ArduPiolot-redtail Project](https://github.com/ArduPilot/redtail/wiki) | [TritonSailor redtail](https://github.com/TritonSailor/redtail/wiki/Getting-Started-with-Autonomous-Navigation-Training-and-Testing-using-airsim_ros-package) を翻訳しています。
 
 > [AI SelfPilot](http://kaiyuryozin.blog45.fc2.com/blog-entry-17848.html)  　[AI SelfDrive](http://kaiyuryozin.blog45.fc2.com/blog-entry-17859.html)  
@@ -16,4 +14,7 @@ Welcome to the kaiyuryozin　[NVIDIA Redtail](https://github.com/NVIDIA-Jetson/r
 
 このプロジェクトには、ステレオDNNモデルとランタイムが含まれており、NVIDIAプラットフォーム上のステレオカメラからの深度を推定することができます。  `
 
-CVPR 2018：自主的運転に関するワークショップの一環として、CVPR 2018会議での作業を紹介します。お気軽にお立ち寄りください。  `
+CVPR 2018：自律運転に関するワークショップの一環として、CVPR 2018会議での作業を紹介します。お気軽にお立ち寄りください。  
+![TBS Discovery](https://github.com/NVIDIA-Jetson/redtail/wiki/images/Skypad-Hero%20Shot.jpg)　![AION Robotics R1](https://blog-imgs-122-origin.fc2.com/k/a/i/kaiyuryozin/1536563441vaVGp8FyJEFYHIS1536563440.gif) 
+
+
