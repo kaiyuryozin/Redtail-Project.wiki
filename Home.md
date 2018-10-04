@@ -6,7 +6,7 @@ Welcome to the kaiyuryozin　[NVIDIA Redtail](https://github.com/NVIDIA-Jetson/r
 > [GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera (NVIDIA Redtail)](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera-nvidia-redtail/31933)  
 > [GSoC 2018: Complex Autonomous Tasks Onboard a UAV using a Monocular Camera](https://discuss.ardupilot.org/t/gsoc-2018-complex-autonomous-tasks-onboard-a-uav-using-a-monocular-camera/30021?u=voidminded)
 
-ディープ・ラーニングを用いたDRONEとROVERのための自律視覚ナビゲーション・コンポーネント。 
+ディープ・ラーニングを用いたDRONEとROVERのための自律飛行｜自律走行・コンポーネント。 
  
   開始方法の詳細については、このwikiを参照してください。  `
 ``` 
