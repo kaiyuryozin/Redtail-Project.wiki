@@ -1,4 +1,4 @@
-# Skypad Optional ZED Camera Build
+# [Skypad Optional ZED Camera Build](https://github.com/NVIDIA-Jetson/redtail/wiki/Skypad-Optional-ZED-Camera-Build)
 
 　　[Introduction](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Skypad-Optional-ZED-Camera-Build#introduction)  
 　　[Materials](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Skypad-Optional-ZED-Camera-Build#materials)  
