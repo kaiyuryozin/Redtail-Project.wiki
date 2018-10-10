@@ -129,6 +129,11 @@ cd ~/ws/
 rosrun caffe_ros caffe_ros_node __name:=trails_dnn _prototxt_path:=/home/nvidia/redtail/models/pretrained/TrailNet_SResNet-18.prototxt _model_path:=/home/nvidia/redtail/models/pretrained/TrailNet_SResNet-18.caffemodel _output_layer:=out _use_fp16:=true
 ```
 ### 　　　[Object detection (YOLO) DNN node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#object-detection-yolo-dnn-node)  
+YOLO DNNノードを実行するには、YOLOモデルでcaffe_rosノードを実行します。
+```
+cd ~/ws/
+rosrun caffe_ros caffe_ros_node __name:=object_dnn _prototxt_path:=/home/nvidia/redtail/models/pretrained/yolo-relu.prototxt _model_path:=/home/nvidia/redtail/models/pretrained/yolo-relu.caffemodel _output_layer:=fc25 _inp_scale:=0.00390625 _inp_fmt:="RGB" _post_proc:="YOLO" _obj_det_threshold:=0.2 _use_fp16:=true
+```
 # 　[Flyingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#flying)  
 # 　[Troubleshootingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#troubleshooting)  　
 ## 　　[Camera](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#camera)  
