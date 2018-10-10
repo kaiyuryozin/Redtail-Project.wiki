@@ -101,7 +101,12 @@ px4_controllerノードの初期化手順は、高度に急激な変化をもた
 rosrun px4_controller px4_controller_node _altitude_gain:=0 _linear_speed=3 _joy_type:="shield" _obj_det_limit:=0.3
 ```
 ## 　　[Running drone and ground station components separately](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-drone-and-ground-station-components-separately)  
+これを行うには、まずroslaunch（ROSマスターとMAVROSノードを実行する）を介してMAVROSを実行し、次にrosrunコマンドを使用して選択したコンポーネントを実行する必要があります。
 ### 　　　[MAVROS node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#mavros-node)  
+```
+roslaunch mavros px4.launch fcu_url:="/dev/ttyTHS1:921600" gcs_url:="udp://@10.42.0.85"
+```
+注意：ホストのWiFi設定に応じて、gcs_urlパラメータのIPアドレスを変更する必要があります。ifconfigコマンドを実行して正しいIPアドレスを使用していることを確認してください。そうしないと、QGroundControlは無人機に接続できません。
 ### 　　　[Camera node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#camera-node)  
 ### 　　　[TrailNet DNN node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#trailnet-dnn-node)  
 ### 　　　[Object detection (YOLO) DNN node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#object-detection-yolo-dnn-node)  
