@@ -135,6 +135,18 @@ cd ~/ws/
 rosrun caffe_ros caffe_ros_node __name:=object_dnn _prototxt_path:=/home/nvidia/redtail/models/pretrained/yolo-relu.prototxt _model_path:=/home/nvidia/redtail/models/pretrained/yolo-relu.caffemodel _output_layer:=fc25 _inp_scale:=0.00390625 _inp_fmt:="RGB" _post_proc:="YOLO" _obj_det_threshold:=0.2 _use_fp16:=true
 ```
 # 　[Flyingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#flying)  
+下記の手順で自律飛行を開始する方法を説明しますが、必要に応じて手順が異なります。
+1. コントローラ以外のすべてのコンポーネントが動作していることを確認してください。
+1. 離陸し、POSITION CONTROLモードに切り替えます。無人機が飛行していることを確認します（ドリフトなしなど）。
+注記：GPSを使用しない場合は、自動離陸を行わずに、PX4FLOWモジュールを安定化および視覚的オドメトリーに使用してください。  
+離陸にはこの手順に従う必要があります。
+* STABILIZEDモードで離陸する
+* PX4FLOWモジュールが初期化され、正常に動作していることを示しており、空中たら、ALT HOLDモードに切り替えて、PixhawkのLEDライトが緑になるまで手動で水平面内であなたのドローンを安定させます。
+* POSITION CONTROLモードに切り替えます。
+1. 無人機を所望の位置および向きに配置する。
+1. コントローラーノードを実行し、NAVIGATEモードに切り替わるまで待ってください（コンソール出力を見てください）。
+
+
 # 　[Troubleshootingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#troubleshooting)  　
 ## 　　[Camera](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#camera)  
 ## 　　[DNN nodes](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#dnn-nodes)  
