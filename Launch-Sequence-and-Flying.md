@@ -22,8 +22,15 @@
 　　[Camera](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#camera)  
 　　[DNN nodes](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#dnn-nodes)  
 
-# 　[Safety](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#safety-warning)  
+# 　[Safety](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#safety-warning)
+無人機で飛行できる安全な環境を確保してください。
+
+* すべての関連する地方の法律および規則をよく理解し、従ってください。
+* トランスミッターからドローモーターを「キルスイッチ」を介して直接無効にする方法があることを確認し、指示に従ってこのスイッチを設定してください。
+* 最初の実験では、RC飛行機と無人飛行が可能なオープンフィールドで無人機を飛行することを推奨します。安全対策として、ロープとロープを使用してドローンを地面に縛ることを推奨します。
+* Jetsonでコードを実行して自律モードに切り替える前に、無人機でステッチを飛ばして問題がないことを確認してください。  
 # 　[Pre-launch stepsy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#pre-launch-steps)  
+飛行前にいくつかのステップを実行する必要があります。
 ## 　　[Powering on](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#powering-on)  
 ## 　　[Jetson initialization](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#jetson-initialization)  
 ## 　　[Building the code](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#building-the-code)  
