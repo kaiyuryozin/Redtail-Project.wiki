@@ -137,7 +137,7 @@ rosrun caffe_ros caffe_ros_node __name:=object_dnn _prototxt_path:=/home/nvidia/
 # 　[Flyingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#flying)  
 下記の手順で自律飛行を開始する方法を説明しますが、必要に応じて手順が異なります。
 1. コントローラ以外のすべてのコンポーネントが動作していることを確認してください。
-1. 離陸し、POSITION CONTROLモードに切り替えます。無人機が飛行していることを確認します（ドリフトなしなど）。
+1. 離陸し、POSITION CONTROLモードに切り替えます。無人機が飛行していることを確認します（ドリフトなしなど）。  
 注記：GPSを使用しない場合は、自動離陸を行わずに、PX4FLOWモジュールを安定化および視覚的オドメトリーに使用してください。  
 離陸にはこの手順に従う必要があります。
 * STABILIZEDモードで離陸する
