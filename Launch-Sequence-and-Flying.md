@@ -77,7 +77,7 @@ sudo sshfs -o idmap=user -o allow_other nvidia@10.42.0.1:/home/nvidia /home/[you
 TrailNet DNN、YOLO DNN、MAVROS、およびカメラROSノードがあります。  
 これらのコンポーネントをすべて実行するには、Jetsonの`~/ws`ディレクトリから次のコマンドを実行します。
 ```
-Roslaunch caffe_ros everything.launch
+roslaunch caffe_ros everything.launch
 ```
 サポートされているパラメータの詳細については、`~/redtail/ros/packages/caffe_ros/launch/everything.launch` を見てください。
 ### 　　　[Joystick](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#joystick)  
