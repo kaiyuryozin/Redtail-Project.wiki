@@ -69,8 +69,10 @@ catkin_make
 ```
 sudo sshfs -o idmap=user -o allow_other nvidia@10.42.0.1:/home/nvidia /home/[your_directory]/tx2-01/
 ```
-# 　[Running the code](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-the-code)  
+# 　[Running the code](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-the-code) 
+コードを作成したら、ROSコンポーネントを実行する複数のオプションがあります。
 ## 　　[Running all drone and ground station components](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-all-drone-and-ground-station-components)  
+無人機と地上局で動作するコンポーネントは合計3つあり、各コンポーネントは`roslaunch`または`rosrun`コマンドで起動されます。
 ### 　　　[Navigation components](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#navigation-components)  
 ### 　　　[Joystick](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#joystick)  
 ### 　　　[Controller](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#controller)  
