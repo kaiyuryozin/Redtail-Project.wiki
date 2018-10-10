@@ -81,6 +81,18 @@ roslaunch caffe_ros everything.launch
 ```
 サポートされているパラメータの詳細については、`~/redtail/ros/packages/caffe_ros/launch/everything.launch` を見てください。
 ### 　　　[Joystick](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#joystick)  
+ジョイスティックで無人機制御を有効にするには、ジョイスティック（例：NVIDIA ShieldまたはMicrosoft XBoxコントローラ）を地上局コンピュータに接続し、地上局でジョイROSノードを実行します。
+```
+rosrun joy joy_node _dev:=/dev/input/js0 _autorepeat_rate:=30
+```
+ジョイスティックが複数ある場合は、入力デバイスを変更する必要があります。  
+exportまたはbashrcファイルを使用して、次の環境変数を設定してください。
+```
+export ROS_MASTER_URI=http://10.42.0.1:11311
+export ROS_IP=your_ground_station_computer_ip
+```
+ROS_MASTER_URIは、ROSマスタが動作しているマシン（例えばJetson）を指していなければならず、ROS_IPはジョイスティックノードが動作しているマシンのIPアドレスです（ifconfigを使ってこのアドレスを決定します）。   
+コンテナを起動する前にジョイスティックがコンピュータに接続されていることを確認してください。
 ### 　　　[Controller](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#controller)  
 ## 　　[Running drone and ground station components separately](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-drone-and-ground-station-components-separately)  
 ### 　　　[MAVROS node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#mavros-node)  
