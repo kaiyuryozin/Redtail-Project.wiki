@@ -32,7 +32,28 @@
 # 　[Pre-launch stepsy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#pre-launch-steps)  
 飛行前にいくつかのステップを実行する必要があります。
 ## 　　[Powering on](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#powering-on)  
+* バッテリーを接続して無人機の電源を入れます。
+* 安定化と視覚オドメトリーのためにPX4FLOWモジュールを使用する場合は、次のようにします。  
+　* Pixhawkの初期化ビープ音を待ってから、無人機を地上20〜30cm持ち上げてください。  
+　* 無人機のLEDランプが緑色になるのを待ちます（Iris +とPixhawkが使用されている場合）。PX4FLOWは初期化されます。  
+　* 無人機を地面に戻す  
+* バッテリーのコンパートメントを閉じ、アームボタンを押したままPixhawkを腕で握ってください。  
+ボタンのLEDランプが速く短く点滅するはずですが、そうなると無人機が作動します。  
+そうでない場合は、ハードウェアとPixhawkのファームウェアを再確認してください。
 ## 　　[Jetson initialization](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#jetson-initialization)  
+Jetsonにも電源が供給されていることを確認してください。  
+Jetsonが起動するまで数分待ってからWiFiネットワークに接続してください。次に、SSHをボードに接続します。  
+```
+ssh nvidia@10.42.0.1
+```
+このログイン処理を高速化し、ログインごとにパスワードを入力しないようにするには、次の別名を定義できます。  
+```
+alias sshtx="sshpass -p 'nvidia' ssh nvidia@10.42.0.1"
+```
+これは、Jetsonで使用されるデフォルトのユーザー/パスワードを前提としています。  
+以前のバージョンのJetPack（3.0など）では、デフォルトのユーザーとパスワードの組み合わせが異なっていたことに注意してください：  
+　　　`ubuntu / ubuntu。`  
+より良いセキュリティのために、フィールド/トレイルに行く前にパスワードを変更することを強く推奨します。  
 ## 　　[Building the code](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#building-the-code)  
 # 　[Running the code](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-the-code)  
 ## 　　[Running all drone and ground station components](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-all-drone-and-ground-station-components)  
