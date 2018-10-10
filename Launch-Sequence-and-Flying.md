@@ -94,6 +94,12 @@ export ROS_IP=your_ground_station_computer_ip
 ROS_MASTER_URIは、ROSマスタが動作しているマシン（例えばJetson）を指していなければならず、ROS_IPはジョイスティックノードが動作しているマシンのIPアドレスです（ifconfigを使ってこのアドレスを決定します）。   
 コンテナを起動する前にジョイスティックがコンピュータに接続されていることを確認してください。
 ### 　　　[Controller](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#controller)  
+注意：無人機がすでに空中にあり、POSITION CONTROLモードで飛んでいるときは、以下のコマンドを実行することを強く推奨します。
+そのような場合、高度ゲインを0に設定する必要があります。
+px4_controllerノードの初期化手順は、高度に急激な変化をもたらす設定に従って無人機の高度を変更しようとします。  
+```
+rosrun px4_controller px4_controller_node _altitude_gain:=0 _linear_speed=3 _joy_type:="shield" _obj_det_limit:=0.3
+```
 ## 　　[Running drone and ground station components separately](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-drone-and-ground-station-components-separately)  
 ### 　　　[MAVROS node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#mavros-node)  
 ### 　　　[Camera node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#camera-node)  
