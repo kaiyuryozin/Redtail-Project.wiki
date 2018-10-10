@@ -148,6 +148,37 @@ rosrun caffe_ros caffe_ros_node __name:=object_dnn _prototxt_path:=/home/nvidia/
 1. コントローラーノードを実行し、NAVIGATEモードに切り替わるまで待ってください（コンソール出力を見てください）。
 
 
-# 　[Troubleshootingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#troubleshooting)  何かが動作しない場合は、各コンポーネントを別々に実行し、期待どおりに動作しているかどうかを確認してください。　
+# 　[Troubleshootingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#troubleshooting)   
+ 
+何かが動作しない場合は、各コンポーネントを別々に実行し、期待どおりに動作しているかどうかを確認してください。　
 ## 　　[Camera](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#camera)  
+カメラが取り付けられ、動作していることを確認します。
+Jetsonが`ls/dev/video*`を実行してカメラを認識していることを確認します。少なくとも1つのビデオデバイスが出力に表示されます。
+H.265ストリーミングを有効にしてgscamノードを実行し、ホストで次のコマンドを実行してビデオを受信できることを確認します。
+```
+gst-launch-1.0 udpsrc port=6000 ! application/x-rtp, encoding-name=H265,payload=96 ! rtph265depay ! h265parse ! avdec_h265 ! xvimagesink
+```
+ドローンからのカメラのフィードでウィンドウが開いているのを見てください。
+次に、カメラのROSトピックが利用可能であることを確認します。
+```
+rostopic list | fgrep camera
+```
+`/camera/image_raw`と`/camera/camera_info` 最後に、次のコマンドを実行してROSトピックが公開されていることを確認します。
+```
+rostopic echo -n 1 /camera/image_raw
+```
+あなたは（たくさんの！）出力のを参照する必要があります。
 ## 　　[DNN nodes](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#dnn-nodes)  
+DNNノードをデバッグする最初の`gscam`ノードを実行し、DNNのノードを実行するには（TrailNetまたはYOLOた上でデバッグしようとしているによって異なります）上記の適切なrosrunコマンドを使用して。DNNノードがデータを公開しているかどうかを確認します。
+```
+rostopic echo /caffe_ros/network/output
+```
+DNNノードの出力が表示されます。そうでない場合、コンソール出力とROSログを`~/.ros/log/latest/`にチェックします。
+
+注：DNNを実行していることeverything.launchを使用してノードならば、ROSのトピック名は、`/trails_dnn/network/output`および`/object_dnn/network/output`出力されます。
+
+YOLO DNN:
+
+1. YOLO DNNノードが "ファイルが見つかりません"というエラーで失敗した場合は、最終モデルがあることを確認してください。
+1. 最初にYOLOを実行している場合、YOLOをコンパイルしてロードするには最大3〜5分かかることがあります。
+ コンパイルされたモデルはキャッシュされるので、最初に遅延だけです。
