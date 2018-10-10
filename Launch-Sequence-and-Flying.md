@@ -18,8 +18,8 @@
 　　　[TrailNet DNN node](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#trailnet-dnn-node)  
 　　　[Object detection (YOLO) DNN node](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#object-detection-yolo-dnn-node)  
  　[Flyingy](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#flyingy)  
- 　[Troubleshootingy](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#troubleshootingy--)  　
-　　[Camera](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#camera)  
+ 　[Troubleshootingy](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#troubleshootingy--)   
+　　[Camera](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#camera)   
 　　[DNN nodes](https://github.com/kaiyuryozin/ArduPiolot-redtail/wiki/Launch-Sequence-and-Flying#dnn-nodes)  
 
 # 　[Safety](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#safety-warning)
