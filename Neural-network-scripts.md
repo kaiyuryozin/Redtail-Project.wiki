@@ -1,6 +1,6 @@
 # [Neural network scripts](https://github.com/NVIDIA-Jetson/redtail/wiki/Nets#neural-network-scripts)
 
-当社のTrailNet DNNは、一般的なResNet-18アーキテクチャーに基づいており、いくつかの変更が加えられています（詳細は本書を参照してください）。
+　TrailNet DNNは、一般的なResNet-18アーキテクチャーに基づいており、いくつかの変更が加えられています（詳細は本書を参照してください）。
 
 ResNetディレクトリのcaffe_srelu_resnet.pyスクリプトは、元のTrailsデータセットを使用してトレーニングの最初の段階で使用されるDNNアーキテクチャの説明であるprototxtファイルを生成します。
 
