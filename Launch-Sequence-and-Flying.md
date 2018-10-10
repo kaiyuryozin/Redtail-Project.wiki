@@ -108,6 +108,21 @@ roslaunch mavros px4.launch fcu_url:="/dev/ttyTHS1:921600" gcs_url:="udp://@10.4
 ```
 注意：ホストのWiFi設定に応じて、gcs_urlパラメータのIPアドレスを変更する必要があります。ifconfigコマンドを実行して正しいIPアドレスを使用していることを確認してください。そうしないと、QGroundControlは無人機に接続できません。
 ### 　　　[Camera node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#camera-node)  
+まず、Jetsonボードにカメラが接続されていることを確認し、`ls/dev/video*`出力に表示されていることを確認します。
+ROSでカメラフィードの公開を有効にするには、`gscam`nodeを実行します。
+```
+cd ~/ws/
+rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 ! video/x-raw, width=640, height=360 ! videoconvert"
+```
+あなたはH.265のエンコーダを使用して地上局にストリーミングビデオを有効にする場合は、`_gscam_config`パラメータの異なる値を使用します。
+```
+rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 ! tee name=t ! queue ! videoconvert ! omxh265enc ! video/x-h265, stream-format=byte-stream ! h265parse ! rtph265pay config-interl=1 ! udpsink host=10.42.0.211 port=6000 t. ! queue ! video/x-raw, width=640, height=360 ! videoconvert"
+```
+必要に応じてホストのIPアドレスを変更します。パラメータの代わりに環境変数を使用して、gscam GStreamerパイプラインを設定することもできます。
+```
+export GSCAM_CONFIG="v4l2src device=/dev/video0 ! tee name=t ! queue ! videoconvert ! omxh265enc ! video/x-h265, stream-format=byte-stream ! h265parse ! rtph265pay config-interl=1 ! udpsink host=10.42.0.211 port=6000 t. ! queue ! video/x-raw, width=640, height=360 ! videoconvert" rosrun gscam gscam
+```
+
 ### 　　　[TrailNet DNN node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#trailnet-dnn-node)  
 ### 　　　[Object detection (YOLO) DNN node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#object-detection-yolo-dnn-node)  
 # 　[Flyingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#flying)  
