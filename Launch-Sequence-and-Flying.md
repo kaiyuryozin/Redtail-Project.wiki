@@ -55,6 +55,20 @@ alias sshtx="sshpass -p 'nvidia' ssh nvidia@10.42.0.1"
 　　　`ubuntu / ubuntu。`  
 より良いセキュリティのために、フィールド/トレイルに行く前にパスワードを変更することを強く推奨します。  
 ## 　　[Building the code](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#building-the-code)  
+Jetsonに最新のソースコードがインストールされていることを確認してください。  
+セットアップスクリプトをJetsonセットアップの一部として実行した場合、コードは`~/redtail`ディレクトリにあるはずです。
+最新バージョンを引き出してビルドする。
+必要に応じて（ネットワークケーブルをJetsonキャリアボードに接続します。）  
+```
+cd ~/redtail
+git pull
+cd ~/ws
+catkin_make
+```
+ヒント：Jetsonのホームディレクトリをホストコンピュータの任意のディレクトリにマウントして、sshfsツールを使用してJetsonファイルシステムへのアクセスを簡単にすることができます。
+```
+sudo sshfs -o idmap=user -o allow_other nvidia@10.42.0.1:/home/nvidia /home/[your_directory]/tx2-01/
+```
 # 　[Running the code](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-the-code)  
 ## 　　[Running all drone and ground station components](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#running-all-drone-and-ground-station-components)  
 ### 　　　[Navigation components](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#navigation-components)  
