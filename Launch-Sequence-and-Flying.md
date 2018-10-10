@@ -122,8 +122,12 @@ rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 ! tee name=t ! que
 ```
 export GSCAM_CONFIG="v4l2src device=/dev/video0 ! tee name=t ! queue ! videoconvert ! omxh265enc ! video/x-h265, stream-format=byte-stream ! h265parse ! rtph265pay config-interl=1 ! udpsink host=10.42.0.211 port=6000 t. ! queue ! video/x-raw, width=640, height=360 ! videoconvert" rosrun gscam gscam
 ```
-
 ### 　　　[TrailNet DNN node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#trailnet-dnn-node)  
+TrailNet DNNノードを実行するには、TrailNetモデルでcaffe_rosノードを実行します。
+```
+cd ~/ws/
+rosrun caffe_ros caffe_ros_node __name:=trails_dnn _prototxt_path:=/home/nvidia/redtail/models/pretrained/TrailNet_SResNet-18.prototxt _model_path:=/home/nvidia/redtail/models/pretrained/TrailNet_SResNet-18.caffemodel _output_layer:=out _use_fp16:=true
+```
 ### 　　　[Object detection (YOLO) DNN node](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#object-detection-yolo-dnn-node)  
 # 　[Flyingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#flying)  
 # 　[Troubleshootingy](https://github.com/NVIDIA-Jetson/redtail/wiki/Launch-Sequence-and-Flying#troubleshooting)  　
