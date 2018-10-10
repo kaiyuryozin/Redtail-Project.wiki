@@ -118,7 +118,7 @@ rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 ! video/x-raw, wid
 ```
 rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 ! tee name=t ! queue ! videoconvert ! omxh265enc ! video/x-h265, stream-format=byte-stream ! h265parse ! rtph265pay config-interl=1 ! udpsink host=10.42.0.211 port=6000 t. ! queue ! video/x-raw, width=640, height=360 ! videoconvert"
 ```
-必要に応じてホストのIPアドレスを変更します。パラメータの代わりに環境変数を使用して、gscam GStreamerパイプラインを設定することもできます。
+必要に応じてホストのIPアドレスを変更します。パラメータの代わりに環境変数を使用して、`gscam` GStreamerパイプラインを設定することもできます。
 ```
 export GSCAM_CONFIG="v4l2src device=/dev/video0 ! tee name=t ! queue ! videoconvert ! omxh265enc ! video/x-h265, stream-format=byte-stream ! h265parse ! rtph265pay config-interl=1 ! udpsink host=10.42.0.211 port=6000 t. ! queue ! video/x-raw, width=640, height=360 ! videoconvert" rosrun gscam gscam
 ```
